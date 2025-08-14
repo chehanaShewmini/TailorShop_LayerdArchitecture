@@ -1,0 +1,125 @@
+<!-- Created with Jaspersoft Studio version 7.0.0.final using JasperReports Library version 7.0.0-b478feaa9aab4375eba71de77b4ca138ad2f62aa  -->
+<jasperReport name="PaymentBillReportn" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="87521529-2467-4f14-a36b-6ed1d8130a85">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="TailorshopDBConnection"/>
+	<query language="SQL"><![CDATA[SELECT 
+    c.Name AS Customer_Name,
+    p.Order_ID,
+    o.Order_Date,
+    p.Paid_Amount,
+    p.Method,
+    p.Payment_Date
+FROM 
+    Payment p
+JOIN Orders o ON p.Order_ID = o.Order_ID
+JOIN Customer c ON o.Customer_ID = c.Customer_ID
+WHERE p.Payment_ID = $P{Payment_ID}
+]]></query>
+	<field name="Customer_Name" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Name"/>
+		<property name="com.jaspersoft.studio.field.label" value="Customer_Name"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="Customer"/>
+	</field>
+	<field name="Order_ID" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Order_ID"/>
+		<property name="com.jaspersoft.studio.field.label" value="Order_ID"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="Payment"/>
+	</field>
+	<field name="Order_Date" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="Order_Date"/>
+		<property name="com.jaspersoft.studio.field.label" value="Order_Date"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="Orders"/>
+	</field>
+	<field name="Paid_Amount" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="Paid_Amount"/>
+		<property name="com.jaspersoft.studio.field.label" value="Paid_Amount"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="Payment"/>
+	</field>
+	<field name="Method" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Method"/>
+		<property name="com.jaspersoft.studio.field.label" value="Method"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="Payment"/>
+	</field>
+	<field name="Payment_Date" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="Payment_Date"/>
+		<property name="com.jaspersoft.studio.field.label" value="Payment_Date"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="Payment"/>
+	</field>
+	<variable name="Customer_Name1" resetType="Page" calculation="Count" class="java.lang.Integer">
+		<expression><![CDATA[$F{Customer_Name}]]></expression>
+	</variable>
+	<variable name="Order_ID1" resetType="Page" calculation="Count" class="java.lang.Integer">
+		<expression><![CDATA[$F{Order_ID}]]></expression>
+	</variable>
+	<variable name="Order_Date1" resetType="Page" calculation="DistinctCount" class="java.lang.Integer">
+		<expression><![CDATA[$F{Order_Date}]]></expression>
+	</variable>
+	<background splitType="Stretch"/>
+	<title height="79" splitType="Stretch">
+		<element kind="staticText" uuid="4b9009af-056f-466a-ac2c-df82e4626286" x="0" y="0" width="520" height="79" fontSize="22.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[The Perfect Fit - Payment Bill]]></text>
+		</element>
+	</title>
+	<pageHeader height="35" splitType="Stretch"/>
+	<columnHeader height="90" splitType="Stretch">
+		<element kind="staticText" uuid="0983a9f5-5675-4301-a8a4-c17666f002fb" x="0" y="0" width="150" height="30" fontSize="16.0">
+			<text><![CDATA[Customer_Name]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a78ea978-89f0-411b-9a07-287f46a8219c"/>
+		</element>
+		<element kind="staticText" uuid="81498809-c948-44d1-ab74-d74696591255" x="3" y="30" width="147" height="30" fontSize="16.0">
+			<text><![CDATA[Order_ID]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b6174dd8-a41e-488d-850e-7933a4669781"/>
+		</element>
+		<element kind="staticText" uuid="26dcb77d-4b38-4802-945d-b86e925f23ac" x="0" y="60" width="150" height="30" fontSize="16.0">
+			<text><![CDATA[Order_Date]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2101112d-3370-458a-ba02-7c70f0dcbd35"/>
+		</element>
+		<element kind="textField" uuid="442fa20b-51fe-40c5-98ea-04b8a818314e" x="150" y="0" width="330" height="30" fontSize="14.0" bold="true">
+			<expression><![CDATA[$F{Customer_Name}]]></expression>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a78ea978-89f0-411b-9a07-287f46a8219c"/>
+		</element>
+		<element kind="textField" uuid="65a6c57e-bf0f-449d-8e7c-1e8352f53a4f" x="150" y="30" width="330" height="30" fontSize="14.0" bold="true">
+			<expression><![CDATA[$F{Order_ID}]]></expression>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b6174dd8-a41e-488d-850e-7933a4669781"/>
+		</element>
+		<element kind="textField" uuid="d3c95119-3d0d-4216-8787-622b57930ce7" x="150" y="60" width="330" height="30" fontSize="14.0" bold="true">
+			<expression><![CDATA[$F{Order_Date}]]></expression>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2101112d-3370-458a-ba02-7c70f0dcbd35"/>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="125" splitType="Stretch">
+			<element kind="textField" uuid="8085200e-3def-4966-9db5-27c9ff393543" x="150" y="0" width="330" height="30" fontSize="14.0" bold="true">
+				<expression><![CDATA[$F{Paid_Amount}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="70838577-8c9a-4572-a7f2-450e30580246"/>
+			</element>
+			<element kind="staticText" uuid="5100ac27-2425-4714-a4e2-1c650854d0c6" x="1" y="0" width="149" height="30" fontSize="16.0">
+				<text><![CDATA[Paid_Amount]]></text>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="70838577-8c9a-4572-a7f2-450e30580246"/>
+			</element>
+			<element kind="staticText" uuid="24942073-6e2b-48a3-a9e3-8ca06dd18b34" x="0" y="30" width="150" height="30" fontSize="16.0">
+				<text><![CDATA[Method]]></text>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d5c9d6da-2eba-4da1-8f81-3c14b057b3a4"/>
+			</element>
+			<element kind="staticText" uuid="94a9d35c-ecf3-4748-b4c2-7a4bb17be383" x="0" y="60" width="150" height="30" fontSize="16.0">
+				<text><![CDATA[Payment_Date]]></text>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="514523cf-1704-4b57-ac06-dba8e0b64995"/>
+			</element>
+			<element kind="textField" uuid="2420c626-53d7-413e-892d-a7283df5bddd" x="150" y="30" width="330" height="30" fontSize="14.0" bold="true">
+				<expression><![CDATA[$F{Method}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d5c9d6da-2eba-4da1-8f81-3c14b057b3a4"/>
+			</element>
+			<element kind="textField" uuid="2711b6d2-5425-4e4c-84c8-9e93d110966d" x="150" y="60" width="330" height="30" fontSize="14.0" bold="true">
+				<expression><![CDATA[$F{Payment_Date}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="514523cf-1704-4b57-ac06-dba8e0b64995"/>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="75" splitType="Stretch">
+		<element kind="staticText" uuid="268c14a3-c858-43b1-91d2-89bd2d8c05f9" x="1" y="0" width="519" height="75" fontSize="18.0" bold="true" italic="true" hTextAlign="Center" vTextAlign="Bottom">
+			<text><![CDATA[Thank you for choosing us!]]></text>
+		</element>
+	</columnFooter>
+	<pageFooter height="54" splitType="Stretch"/>
+	<summary height="42" splitType="Stretch"/>
+</jasperReport>

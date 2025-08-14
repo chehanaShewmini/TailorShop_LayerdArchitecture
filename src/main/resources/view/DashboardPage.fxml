@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.tailorshop.controller.DashboardPagecontroller">
+   <children>
+      <BorderPane prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <top>
+            <HBox prefHeight="41.0" prefWidth="1044.0" style="-fx-background-color: #2c3e50;" BorderPane.alignment="CENTER">
+               <children>
+                  <Label alignment="TOP_LEFT" contentDisplay="CENTER" prefHeight="53.0" prefWidth="1044.0" text="     The Perfect Fit" textFill="#dad4d4">
+                     <font>
+                        <Font name="Abyssinica SIL" size="20.0" />
+                     </font>
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                     <HBox.margin>
+                        <Insets />
+                     </HBox.margin>
+                  </Label>
+               </children>
+            </HBox>
+         </top>
+         <left>
+            <AnchorPane prefHeight="358.0" prefWidth="230.0" style="-fx-background-color: #95a5a6;" BorderPane.alignment="CENTER">
+               <children>
+                  <VBox alignment="TOP_CENTER" layoutX="5.0" layoutY="1.0" prefHeight="768.0" prefWidth="210.0" spacing="10.0">
+                     <children>
+                        <Button layoutX="29.0" layoutY="10.0" mnemonicParsing="false" onAction="#btnGoCustomerPageOnAction" prefHeight="43.0" prefWidth="200.0" text="Customer Management" textFill="#02010a">
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                        </Button>
+                        <Button mnemonicParsing="false" onAction="#btnGoMeasurementPageOnAction" prefHeight="43.0" prefWidth="200.0" text="Mesurements Management" textFill="#02010a">
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                        </Button>
+                        <Button layoutX="43.0" layoutY="54.0" mnemonicParsing="false" onAction="#btnGoEmployeePageOnAction" prefHeight="43.0" prefWidth="200.0" text="Employee Management" textFill="#02010a">
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                        </Button>
+                        <Button layoutX="29.0" layoutY="54.0" mnemonicParsing="false" onAction="#btnGoOrderPageOnAction" prefHeight="43.0" prefWidth="200.0" text="Order Management" textFill="#02010a">
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                        </Button>
+                        <Button layoutX="30.0" layoutY="142.0" mnemonicParsing="false" onAction="#btnGoTaskPageOnAction" prefHeight="43.0" prefWidth="200.0" text="Task Management" textFill="#02010a">
+                           <opaqueInsets>
+                              <Insets />
+                           </opaqueInsets>
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                        </Button>
+                        <Button layoutX="15.0" layoutY="461.0" mnemonicParsing="false" onAction="#btnGoInventorySupplierPageOnAction" prefHeight="43.0" prefWidth="200.0" text="Inventory-Supplier" textFill="#02010a">
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                        </Button>
+                        <Button layoutX="29.0" layoutY="98.0" mnemonicParsing="false" onAction="#btnGoInventoryPageOnAction" prefHeight="43.0" prefWidth="200.0" text="Inventory Management" textFill="#02010a">
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                        </Button>
+                        <Button layoutX="30.0" layoutY="230.0" mnemonicParsing="false" onAction="#btnGoSupplierPageOnAction" prefHeight="43.0" prefWidth="200.0" text="Supplier Management" textFill="#02010a">
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                        </Button>
+                        <Button layoutX="30.0" layoutY="142.0" mnemonicParsing="false" onAction="#btnGoPaymentPageOnAction" prefHeight="43.0" prefWidth="200.0" text="Payment Management" textFill="#02010a">
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                        </Button>
+                        <Button layoutX="15.0" layoutY="611.0" mnemonicParsing="false" onAction="#btnGoLogoutOnAction" prefHeight="38.0" prefWidth="100.0" style="-fx-background-color: #e84118;" text="Logout" textFill="#02010a">
+                           <VBox.margin>
+                              <Insets top="15.0" />
+                           </VBox.margin>
+                        </Button>
+                     </children>
+                  </VBox>
+               </children>
+            </AnchorPane>
+         </left>
+         <right>
+            <AnchorPane fx:id="ancMainContainar" prefHeight="768.0" prefWidth="814.0" BorderPane.alignment="CENTER" />
+         </right>
+      </BorderPane>
+   </children>
+</AnchorPane>
